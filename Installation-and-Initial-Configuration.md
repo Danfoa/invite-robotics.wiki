@@ -16,11 +16,8 @@ catkin_make
 ```
 If catkin make is not successful try installing the following packages: 
 ```
-sudo apt-get install libmodbus-deb
-sudo apt-get install ros-kinetic-soem
-sudo apt-get install ros-kinetic-controller-manager
-sudo apt-get install ros-kinetic-socketcan-interface
-sudo apt-get install ros-kinetic-joint-limits-interface
+sudo apt-get update
+sudo apt-get install libmodbus-deb ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
 ```
 And try running step (3) again.
 
