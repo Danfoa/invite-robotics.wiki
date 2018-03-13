@@ -23,7 +23,7 @@ source devel/setup.bash
 If `catkin_make` is not successful try installing the following packages: 
 ```
 sudo apt-get update
-sudo apt-get install libmodbus-deb ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
+sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
 ```
 And try running step (2) again.
 
