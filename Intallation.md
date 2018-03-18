@@ -1,0 +1,39 @@
+# Installation instructions 
+The following section will explain the required steps to bring the project to work. 
+
+Initially this repository support ROS Kinetic and newer distributions.
+## Prerequisites 
+* **ROS Kinetic**: For obtaining and configuring ROS follow the installation instructions for [full-desktop kinetic installation](http://wiki.ros.org/kinetic/Installation/Ubuntu).
+* **Catkin workspace**: If you don't have a workspace already configured follow this [instructions](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) to create one (it is recommended to create it in a directory where you have full access permissions).
+
+## Required Repositories
+
+Clone [this](https://github.com/Danfoa/invite-robotics) and the following repositories in your catkin workspace: 
+* [Motoman packages](http://wiki.ros.org/motoman)
+* [Betha-Robots](https://github.com/beta-robots/robotiq/tree/new_2_finger_models/robotiq_2f_hw_usb) 
+* [Robotiq](https://github.com/ros-industrial/robotiq) (After cloning remove the `robotiq_force_torque_sensor` package and `robotiq_s_...gazebo` packages)
+
+_For most of this repositories installation through apt-get or synaptic is not possible_
+
+2. Run the following commands on your terminal:
+```
+# Move to root of workspace
+cd [path_to_your_catkin_package]
+# Install all dependencies of packages in workspace
+rosdep install --from-paths src --ignore-src -r -y
+# Build your workspace
+catkin_make
+source devel/setup.bash
+```
+If `catkin_make` is not successful try installing the following packages: 
+```
+sudo apt-get update
+sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
+```
+And try running step (2) again.
+
+Once the workspace build process is completed you are ready to start playing...have fun.
+ 
+
+
+
