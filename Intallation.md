@@ -29,9 +29,22 @@ rosdep install --from-paths src --ignore-src -r -y
 catkin_make
 source devel/setup.bash
 ```
-
+## Build catkin workspace
+To check that all dependencies were installed, type the following commands on your terminal.
+```
+# Move to root of workspace
+cd [path_to_your_catkin_package]
+# Build catkin workspace, this will compile all node files and check for dependencies errors
+catkin_make
+```
 Once the workspace build process is completed you are ready to start playing...have fun.
- 
+### Install missing dependencies
+If the catkin build fail, it occurs usually to missing package dependencies or missing third party (non-ros) packages. When this occurs the build log in the terminal indicates the name of the package dependency that it is missing, then try:
+```
+sudo apt-get update ros-kinetic-[package-name]
+# separate the package name words with a '-'
+```   
+If package is not found it is probably a third party dependency, google the name of the package and search for installation instructions :s.
 
 
 
