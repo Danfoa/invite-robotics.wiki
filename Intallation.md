@@ -17,6 +17,9 @@ _For most of this repositories installation through apt-get or synaptic is not p
 
 2. Run the following commands on your terminal:
 ```
+# Install third party dependencies
+sudo apt-get update
+sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
 # Move to root of workspace
 cd [path_to_your_catkin_package]
 # Install all dependencies of packages in workspace
@@ -25,12 +28,6 @@ rosdep install --from-paths src --ignore-src -r -y
 catkin_make
 source devel/setup.bash
 ```
-If `catkin_make` is not successful try installing the following packages: 
-```
-sudo apt-get update
-sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
-```
-And try running step (2) again.
 
 Once the workspace build process is completed you are ready to start playing...have fun.
  
