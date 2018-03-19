@@ -14,8 +14,8 @@ Clone [this](https://github.com/Danfoa/invite-robotics) and the following reposi
 * [Robotiq](https://github.com/ros-industrial/robotiq) (After cloning remove the `robotiq_force_torque_sensor` package and `robotiq_s_...gazebo` packages)
 
 _For most of this repositories installation through apt-get or synaptic is not possible_
-
-2. Run the following commands on your terminal:
+## Dependencies 
+Run the following commands on your terminal:
 ```
 # Install third party dependencies
 sudo apt-get update
