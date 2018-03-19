@@ -9,7 +9,8 @@ Initially this repository support ROS Kinetic and newer distributions.
 ## Required Repositories
 
 Clone [this](https://github.com/Danfoa/invite-robotics) and the following repositories in your catkin workspace: 
-* [Motoman packages](http://wiki.ros.org/motoman)
+* [Motoman packages - Kinetic Devel](http://wiki.ros.org/motoman)
+* [Motoman experimental - motoman_csda10f_support](https://github.com/amrith1007/motoman_experimental/tree/kinetic-devel/motoman_csda10f_support) (Only the `motoman_csda10f_support` package is required, after cloning delete all other packages of this repo).
 * [Betha-Robots](https://github.com/beta-robots/robotiq/tree/new_2_finger_models/robotiq_2f_hw_usb) 
 * [Robotiq](https://github.com/ros-industrial/robotiq) (After cloning remove the `robotiq_force_torque_sensor` package and `robotiq_s_...gazebo` packages)
 
