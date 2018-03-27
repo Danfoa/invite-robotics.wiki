@@ -1,5 +1,5 @@
 Invite-Robotics
-* [Contents](https://github.com/Danfoa/invite-robotics/wiki/Content)
+* [Home](https://github.com/Danfoa/invite-robotics/wiki)
 * [Installation Instructions](https://github.com/Danfoa/invite-robotics/wiki/Intallation)
 * [CSDA10F Robot Moveit configuration](https://github.com/Danfoa/invite-robotics/wiki/CSDA10F-Moveit-Configuration)
 * Tutorials
