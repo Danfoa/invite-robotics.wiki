@@ -13,11 +13,11 @@ This tutorial covers topics in relation with simulation objects, called _scene o
 ### Preparation of scene objects CAD files
 Rviz and MoveIt allow only for `.stl` or `.dae` file formats, this are both human readable files that define a 3D meshes. In this tutorial we will use `.stl` files which requires some preparation before importing to ROS.
 
-STL files do not have units by definition but most 3D modeling softwares export meshes in Milimiters, since ROS uses Meters as default unit of measurment, importing this files directly will lead to enormous 3D meshes. This is why we need to scale the `.stl` files initially to have units of Meters and a origin point in a desired location; for this it is recomended to use [Autodesk Print Studio]() (a free software that allows scaling and translation of mesh before the generation of the stl).
+STL files do not have units by definition but most 3D modeling softwares export meshes in Milimiters, since ROS uses Meters as default unit of measurment, importing this files directly will lead to enormous 3D meshes. This is why we need to scale the `.stl` files initially to have units of Meters and a origin point in a desired location; for this it is recomended to use [Autodesk Print Studio](https://support.ember.autodesk.com/hc/en-us/articles/212823998-Install-Print-Studio) (a free software that allows scaling and translation of mesh before the generation of the stl).
 
 ### Set-up of scene objects through the Moveit Rviz panel
 
-In this tutorial we are going to use the file [structure.stl]() located in the `invite_motoman_moveit_config/scenes/STL` folder.
+In this tutorial we are going to use the file [structure.stl](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/scenes/STL/structure.stl) located in the `invite_motoman_moveit_config/scenes/STL` folder.
 
 First launch the robot demo file.
 ```
