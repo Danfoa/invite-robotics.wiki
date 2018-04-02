@@ -20,7 +20,7 @@ Run the following commands on your terminal:
 ```
 # Install third party dependencies
 sudo apt-get update
-sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface
+sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface ros-kinetic-trac-ik-kinematics-plugin
 # Move to root of workspace
 cd [path_to_your_catkin_package]
 # Install all dependencies of packages in workspace
