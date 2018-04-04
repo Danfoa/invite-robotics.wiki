@@ -15,17 +15,13 @@ In order to see the move groups in link level detail, launch the Moveit setup as
 ```
 roslaunch invite_motoman_moveit_config setup_assistant.launch
 ```
-<img src="https://user-images.githubusercontent.com/8356912/37992252-781c3a0a-320b-11e8-8fe2-1dfbe5ac03e1.png" width="600"> _csda10f_
-<img src="https://user-images.githubusercontent.com/8356912/37992251-77f82dfe-320b-11e8-813c-f704a0a404e5.png" width="600"> _arms_
-<img src="https://user-images.githubusercontent.com/8356912/37992257-7c36607a-320b-11e8-94c9-e9fb7faf8b52.png" width="600"> _arm_left_
-<img src="https://user-images.githubusercontent.com/8356912/37992259-7c7d79d8-320b-11e8-8523-958b5e4bf910.png" width="600"> _arm_right_
-
-
+![final](https://user-images.githubusercontent.com/8356912/38282211-9613ba4c-3774-11e8-88ec-1848b63b7a98.png)
+_Top left clockwise: `csda10f`, `arms`, `arm_left`, `arm_right`_
 ## End effectors
 Both robotiq grippers are already configured as end effectors with TCP in the `arm_left_link_tcp` and `arm_right_link_tcp` links.
 
-<img src="https://user-images.githubusercontent.com/8356912/37992258-7c5dc7dc-320b-11e8-8a8a-cf8d08433623.png" width="600"> _left_gripper_
-<img src="https://user-images.githubusercontent.com/8356912/37992260-7c9ed3bc-320b-11e8-9aa6-6f7705d7dcc0.png" width="600"> _right_gripper_
+![37992258-7c5dc7dc-320b-11e8-8a8a-cf8d08433623](https://user-images.githubusercontent.com/8356912/38282338-38129778-3775-11e8-90da-3661dd5368fe.png)
+ _left_gripper, right_gripper_
 
 ## Kinematic Solver
 
