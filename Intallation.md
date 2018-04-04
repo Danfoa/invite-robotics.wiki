@@ -46,5 +46,11 @@ sudo apt-get update ros-kinetic-[package-name]
 ```   
 If package is not found it is probably a third party dependency, google the name of the package and search for installation instructions :s.
 
+## Recommendations
+
+### IDE - Integrated Developing Environment
+It is strongly recommended to use an IDE to edit and manage the Catkin workspace and all ROS related files, there are [several IDS's available](http://wiki.ros.org/IDEs) that work properly with ROS, you can select the one you want, but we recommend to use [RoboWare Studio](http://www.roboware.me/#/home) since it is an free and specifically design for ROS application development.
+
+_Note: That you can use multiple IDS's_
 
 
