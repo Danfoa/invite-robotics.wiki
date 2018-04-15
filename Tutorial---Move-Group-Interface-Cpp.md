@@ -6,7 +6,8 @@ The following functions are covered in this tutorial, using the Move Group c++ i
 - [x] Move planning group in Cartesian space.
 - [x] Insert collision object into planning scene, and plan motions avoiding collision.
 - [x] Dual arm motion.
-- [ ] Move planning group with kinematic constraints
+- [x] Cartesian Motion planning.
+- [x] Move planning group with kinematic constraints.
 
 _Planning Group: Set of joints of the robot to be actuated/manipulated_
 
@@ -27,17 +28,19 @@ As soon as the tutorial is launch log text will be shown on top the robot torso 
 The steps overflow is the following:
 1. Motion planning of the right arm in joint space (rotating the 7 (T) joint by 90 degrees).
 2. Motion planning of the right arm in Cartesian space to a fix target pose (orientation and position).
-
-
 3. Same planning as in the previous step but with collision avoidance (a geometric primitive is placed on the robot working space forcing it to re-plan in a safe manner to reach the target pose).
-
-
-4. Motion planning of both arms to some fix target poses.
+4. Motion planning with kinematics constraints, this feature allows to restraints the available motion possibilities to address certain motion characteristics; In this example we plan without changing the roll and pitch angles of the TCP (useful when handling containers with liquids)
+5. Cartesian motion planning, analog to Yaskawa linear motion (`IMOV` and `LMOV` functions). 
+6. Motion planning of both arms to some fix target poses.
 
 ***
 <img src="https://user-images.githubusercontent.com/8356912/37572015-fa5c0c10-2b04-11e8-8603-d6c1bdf29533.png" width="700"> _Cartesian space planning_
 ***
 <img src="https://user-images.githubusercontent.com/8356912/37572016-fa6f2eee-2b04-11e8-9499-66fb62982557.png" width="700"> _Collision avoidance planning_
+***
+<img src="https://user-images.githubusercontent.com/8356912/38331724-9a1c1440-3819-11e8-91a5-dc2e24760158.png" width="700"> _Kinematics constraints planning_
+***
+<img src="https://user-images.githubusercontent.com/8356912/38331723-99f93e02-3819-11e8-85a5-11c5451173db.png" width="700"> _Cartesian motion planning (Linear motion)_
 ***
 <img src="https://user-images.githubusercontent.com/8356912/37572017-fa8b24be-2b04-11e8-8f25-c2ea9d584550.png" width="700"> _Dual arm motion planning_
 
