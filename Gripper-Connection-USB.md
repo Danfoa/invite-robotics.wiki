@@ -3,7 +3,7 @@
 
 Install the next package **robotiq_85_gripper** , or open the terminal into the src folder of your workspace and paste the next line:
 
-`git clone https://github.com/a-price/robotiq_arg85_description.git`
+`git clone https://github.com/waypointrobotics/robotiq_85_gripper.git `
 
 Delete the folder _robotiq_85_simulation_ and compile your workspace (catkin_make).
 
