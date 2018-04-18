@@ -9,8 +9,10 @@ This repository contains the integration of the [CSDA10F dual-arm Motoman Robot]
 * Tutorials
     * [Move Group Interface Tutorial Cpp](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Move-Group-Interface-Cpp) 
     * [Connect to Robot Controller](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robot-Controller) 
+    * [Gripper Connection USB](https://github.com/Danfoa/invite-robotics/wiki/Gripper-Connection-USB) 
     * [Modify Robot Grippers](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Modify-Robot-Grippers)
     * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)    
+    * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)
 * [Release notes](https://github.com/Danfoa/invite-robotics/wiki/release-notes)
 
 ***
