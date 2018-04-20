@@ -1,4 +1,6 @@
 # Release notes
+### v0.2.1  - _Alpha release_
+* New Tutorial: [Connect to Robotiq gripper through Modbus RTU](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robotiq-grippers-through-ModbusRTU), which gives instructions on how to test the hardware connection with the robotiq grippers.
 ### v0.2.0  - _Alpha release_
 * New tutorial: [Connect to Robot Controller](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robot-Controller); that gives instructions on how to operate the actual robot with ROS through the motoman_driver.
 * Configuration files for real hardware operation.
