@@ -5,11 +5,13 @@ This tutorial covers the connection and control of both Robotiq grippers (85 and
 ## Preparation
 Prior to execute control of the grippers
 
-* Make sure you have connected a [_2-finger adaptive gripper model_](https://robotiq.com/support/2-finger-adaptive-robot-gripper) via the serial connection with a serial to USB converter to a USB port of your computer; the serial to USB converter comes by default with the grippers in mention.
+* Make sure you have connected a [_2-finger adaptive gripper model_](https://robotiq.com/support/2-finger-adaptive-robot-gripper) to a USB port of your computer. The RS-485 to USB converter _ACC-ADT-USB-RS485_ that comes by default when you order this grippers allow to connect the 2-finger gripper directly to a computer through a USB 2.0 port using Modbus RTU communication protocol (_see image for connection instructions_). 
+![usb-connection](https://user-images.githubusercontent.com/8356912/39091634-87ca4292-45bd-11e8-8f36-6007056356fc.png)
 
-##Modbus RTU configuration
+
+## Modbus RTU configuration
  
- By default the grippers come configured with the following communication parameters, since we intend to operate two grippers at the same time the Slave-ID on one of them needs to be changed, for now we are going to test only one gripper at the time (TO-DO: instructions for changing the Slave ID of the second gripper).
+ By default the grippers come configured with the following communication parameters. For now we are going to test only one gripper at the time (TO-DO: instructions for changing the Slave ID of the second gripper).
 
 ![modbusrtu-default](https://user-images.githubusercontent.com/8356912/39029174-1478eec2-4420-11e8-95df-ce2a88106bc7.png)
 
