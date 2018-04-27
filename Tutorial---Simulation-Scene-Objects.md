@@ -7,7 +7,6 @@ This tutorial covers topics in relation with simulation objects, called _scene o
     - [x] Loading of default simulation scene 
 * Dynamic Objects:
     - [x] Programatic insertion/deletion of scene objects 
-    - [ ] Interaction of scene object with robot
 
 ## Static Objects
 ### Preparation of scene objects CAD files
@@ -35,7 +34,8 @@ A default group of scene objects is already setup for easy loading and use; to l
 
 <img src="https://user-images.githubusercontent.com/8356912/38159472-4d8dde1a-34a9-11e8-9875-53fa23d6927a.png" width="500"> 
 
-###  Programatic insertion/deletion of scene objectsAdding objects dynamich
+## Dynamic Objects
+###  Programatic insertion/deletion of scene objects
 
 It is also possible to load objects to the robot scene directly from the source code, for this purpose a folder should be created where the CAD files of the objects must be saved.
 
