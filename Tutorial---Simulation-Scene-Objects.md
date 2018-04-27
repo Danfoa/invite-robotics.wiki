@@ -6,7 +6,7 @@ This tutorial covers topics in relation with simulation objects, called _scene o
     - [x] Set up of scene objetcs through the MoveIt Rviz panel
     - [x] Loading of default simulation scene 
 * Dynamic Objects:
-    - [ ] Programatic insertion/deletion of scene objects 
+    - [x] Programatic insertion/deletion of scene objects 
     - [ ] Interaction of scene object with robot
 
 ## Static Objects
@@ -34,6 +34,9 @@ Modify the position of the structure to familiarize yourself with the panel, and
 A default group of scene objects is already setup for easy loading and use; to load it on the _Scene Objects_ window press the _Import from text_ button, then find the `invite_motoman_moveit_config/scenes/default_scene_objects.scene` file, once loaded you should get a result like the one shown below.
 
 <img src="https://user-images.githubusercontent.com/8356912/38159472-4d8dde1a-34a9-11e8-9875-53fa23d6927a.png" width="500"> 
+
+###  Programatic insertion/deletion of scene objectsAdding objects dynamich
+
 
 
 
