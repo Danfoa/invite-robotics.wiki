@@ -48,6 +48,9 @@ Using the Rviz and Moveit interfaces we could visualize in real-time the status 
 In order to accomplish this you need to open a new terminal and type:
 
 ```
+# Allow the real robot to receive motion commands
+roslaunch invite_motoman_support robot_enable
+# Start Rviz+Moveit interface for GUI controlling of the real robot 
 roslaunch invite_motoman_moveit_config moveit_planning_execution
 .launch robot_ip:="<robot_ip>"
 ```
@@ -59,34 +62,8 @@ This file launch the previously used _robot_interface_streaming_csda10f.launch_ 
 ### [csda10f_motion_interface.yaml](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_support/config/csda10f_motion_interface.yaml)
 This file defines the mapping between various motion groups on the robot controller, for both state information and motion control. The parameter `topic_list` parameter is used by various nodes of the `motoman_driver` package on startup.
 
-```
-topic_list:
-    - name: csda10f_r1_controller
-      ns: csda10f
-      group: 1
-      joints: ['arm_left_joint_1_s','arm_left_joint_2_l','arm_left_joint_3_e','arm_left_joint_4_u','arm_left_joint_5_r','arm_left_joint_6_b','arm_left_joint_7_t','arm_left_joint_tool0','arm_left_joint_tcp']
-    - name: csda10f_r2_controller
-      ns: csda10f
-      group: 2
-      joints: ['arm_right_joint_1_s','arm_right_joint_2_l','arm_right_joint_3_e','arm_right_joint_4_u','arm_right_joint_5_r','arm_right_joint_6_b','arm_right_joint_7_t','arm_right_joint_tool0','arm_right_joint_tcp']
-    - name: csda10f_b1_controller
-      ns: csda10f
-      group: 3
-      joints: ['torso_joint_b1']
-    - name: csda10f_b2_controller
-      ns: csda10f
-      group: 4
-      joints: ['torso_joint_b2']
-```
 ### [joint_names_csda10f.yaml](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_support/config/joint_names_csda10f.yaml)
 This file defines the naming convention of all the robot joints, this is required since the standard ROS naming convention is not used commonly for Motoman robots.
 
 The `controller_joint_names` parameter is used by the `robot_state_interface` and `joint_trajectory_interface` nodes from the `motoman_driver` package.
 
-_Note/To-Do: The ordering of the joint names is something to be confirmed, currently we do not have confirmation whether this is the correct order_
-```
-controller_joint_names: ['arm_left_joint_1_s','arm_left_joint_2_l','arm_left_joint_3_e'
-,'arm_left_joint_4_u','arm_left_joint_5_r','arm_left_joint_6_b','arm_left_joint_7_t',
-'arm_right_joint_1_s','arm_right_joint_2_l','arm_right_joint_3_e','arm_right_joint_4_u',
-'arm_right_joint_5_r','arm_right_joint_6_b','arm_right_joint_7_t','torso_joint_b1','torso_joint_b2']
-```
