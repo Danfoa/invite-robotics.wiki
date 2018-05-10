@@ -4,8 +4,6 @@ This tutorial covers:
 * Operation of the CSDA10F robot through Rviz and Moveit interfaces.
 
 It is important to note that some of the content is taken from the [motoman_driver tutorial "Using the Motoman FS/DX interface"](http://wiki.ros.org/motoman_driver/Tutorials/Usage), and that it is recomended to the user to refer to this tutorial for further understanding.
-### Disclaimer
-This tutorial is under betha development. 
 
 ## Preparation
 
