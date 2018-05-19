@@ -47,11 +47,11 @@ The steps overflow is the following:
 
 
 ## Iterate through the tutorial steps
-To go to the next step of the tutorial in Rviz locate the `RvizVisualToolsGui` panel (if the panel is not present add it by pressing the `Pannels` button on the window menu and then `add new pannel`) and press the `next` button.
+To go to the next step of the tutorial in Rviz locate the `RvizVisualToolsGui` panel (if the panel is not present add it by pressing the `Panels` button on the window menu and then `add new panel`) and press the `next` button.
 
 ## Tutorial Explanation
 ### Setup 
-MoveIt! operates on sets of joints called “planning groups” and stores them in an object called the JointModelGroup. Throughout MoveIt! the terms “planning group” and “joint model group” are used interchangably.
+MoveIt! operates on sets of joints called “planning groups” and stores them in an object called the JointModelGroup. Throughout MoveIt! the terms “planning group” and “joint model group” are used interchangeably.
 ```
 static const std::string PLANNING_GROUP = "arm_right";
 ```
