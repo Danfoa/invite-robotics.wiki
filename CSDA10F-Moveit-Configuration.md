@@ -46,3 +46,27 @@ All move groups configured to work with Trac_IK kinematics solver are configured
  <img src="https://user-images.githubusercontent.com/8356912/38168982-5c523022-355d-11e8-96eb-1c79a1f6dd19.png" width="1200">
 
 _Comparison between KDL and Track IK kineamics solvers_
+
+## Pre-Teach Positions
+
+For easy of use some pre defined positions are hardcored into the robot Moveit configuration for quick use and planning to them. This positions are robot poses that are frequently called or used, such as home positions for different applications.
+
+### Create custome pre-teach position
+To create a custom robot pose launch the setup assistant:
+```
+roslaunch invite_motoman_moveit_config setup_assistant.launch
+```
+and go to the robot poses tab, as indicated in the following picture, where the names of three already defined poses are also shown.
+![positions](https://user-images.githubusercontent.com/8356912/40263974-89ed4618-5ae0-11e8-9b8b-6b3c070b33d8.png)
+
+### Use the pre-teach position
+While developing applications this pre teach robot poses can be easily used with the following code, specifically the `MoveGroupInterface::setNamedTarget( "name_of_pre_teach_pose" )` method.
+
+```
+  // Select csda10f as move group to operate
+  moveit::planning_interface::MoveGroupInterface csda10f_move_group("csda10f");
+  // Set target pose by using the name of one of the pre-teach positions
+  csda10f_move_group.setNamedTarget("home_arms_folded");
+  // Perform motion on real robot
+  csda10f_move_group.move();
+```

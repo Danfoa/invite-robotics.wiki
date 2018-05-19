@@ -1,4 +1,8 @@
 # Release notes
+### v0.3.0  - _Betha release_
+* Configuration files set up for real robot operation.
+* Pick and place (without vision) testing tutorial.
+* Initial integration of Gazebo simulation.
 ### v0.2.1  - _Alpha release_
 * New Tutorial: [Connect to Robotiq gripper through Modbus RTU](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robotiq-grippers-through-ModbusRTU), which gives instructions on how to test the hardware connection with the robotiq grippers.
 ### v0.2.0  - _Alpha release_
