@@ -2,7 +2,7 @@
 This tutorial provides guidence on:
 
 - [x] Develop applications on RVIZ simulation. 
-- [x] Deploy application to real robot operation.
+- [x] Deploy application for real robot operation.
 
 Besides it provides inside on the advantages on operating with ROS framework instead of the classical teach pendant and INFORM III approach.
 
