@@ -32,7 +32,7 @@ This is a non-profit/collaborative project between the National University of Co
 | Gazebo grippers simulation          |  :cry:          | 
 | Grippers control through ROS control|  :neutral_face: | 
 
-:ok_hand:: working
+:ok_hand:: working/supported
 
 :neutral_face:: almost there
 
