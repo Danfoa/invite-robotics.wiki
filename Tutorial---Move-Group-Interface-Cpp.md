@@ -33,7 +33,9 @@ The steps overflow is the following:
 5. Cartesian motion planning, analog to Yaskawa linear motion (`IMOV` and `LMOV` functions). 
 6. Motion planning of both arms to some fix target poses.
 
-***
+### Tutorial Video: 
+[![Tutorial Video](https://user-images.githubusercontent.com/8356912/40334669-c3697d4e-5d24-11e8-8c0a-7ac5a563d689.png)](https://www.youtube.com/watch?v=vSAEeoGq27g&feature=youtu.be)
+### Tutorial Images:
 <img src="https://user-images.githubusercontent.com/8356912/37572015-fa5c0c10-2b04-11e8-8603-d6c1bdf29533.png" width="700"> _Cartesian space planning_
 ***
 <img src="https://user-images.githubusercontent.com/8356912/37572016-fa6f2eee-2b04-11e8-9499-66fb62982557.png" width="700"> _Collision avoidance planning_
