@@ -10,3 +10,4 @@ Invite-Robotics
     * [Modify Robot Grippers](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Modify-Robot-Grippers)
     * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)   
 * [Release notes](https://github.com/Danfoa/invite-robotics/wiki/release-notes)
+* [Notes for safety operation](https://github.com/Danfoa/invite-robotics/wiki/Notes-for-safety-operation)
