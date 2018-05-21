@@ -18,3 +18,22 @@ This repository contains the integration of the [CSDA10F dual-arm Motoman Robot]
 ***
 ## About The Project
 This is a non-profit/collaborative project between the National University of Colombia and Invite GmbH research center, that intends to allow Invite to develope more complex/cooler task without them facing alone the already challenging ROS learning curve. In order to achieve this we are trying to set-up most required robot configurations and write/migrate examples and tutorials of common task with the CSDA10F robot. 
+
+## Project Facts/Datasheet
+| Function                            |    Status       | 
+| :---                                |     :---:       |       
+| MoveIt! Configuration               |  :ok_hand:      |
+| CSDA10F support package             |  :ok_hand:      | 
+| Configuration files for real robot operation                |  :ok_hand:      | 
+| MoveGroupInterface tutorial with CSDA10F               |  :ok_hand:      |
+| TRAC-IK Integration for most move groups               |  :ok_hand:      | 
+| Motion planning with 15 DoF            |  :ok_hand:   |  
+| Gazebo robot simulation             |  :ok_hand:      | 
+| Gazebo grippers simulation          |  :cry:          | 
+| Grippers control through ROS control|  :neutral_face: | 
+
+:ok_hand:: working
+
+:neutral_face:: almost there
+
+:cry:: haven't addressed this issue
