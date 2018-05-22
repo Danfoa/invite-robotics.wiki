@@ -11,3 +11,5 @@ Invite-Robotics
     * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)   
 * [Release notes](https://github.com/Danfoa/invite-robotics/wiki/release-notes)
 * [Notes for safety operation](https://github.com/Danfoa/invite-robotics/wiki/Notes-for-safety-operation)
+***
+![logo_unal_color](https://user-images.githubusercontent.com/8356912/40395618-94cff222-5dee-11e8-910e-d219323f11f3.png)
