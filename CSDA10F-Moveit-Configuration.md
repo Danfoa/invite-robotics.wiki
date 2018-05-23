@@ -38,20 +38,22 @@ Both robotiq grippers have configured their TCP through the virtual links `arm_l
 * `torso`:  _KDL_kinematics_plugin_
 
 ### Track_IK solve_type parameter
-All move groups configured to work with Trac_IK kinematics solver are configured with the parameter solve type to `Manipulation2`, which means that the solver will runs for full timeout, and return a solution that minimizes `cond(J) = |J|*|J^-1|`, being J the Jacobian matrix of the move group joints.  
+All move groups configured to work with Trac_IK kinematics solver are configured with the parameter solve type to `Discance` (see [trac-ik_lib](https://bitbucket.org/traclabs/trac_ik/src/HEAD/trac_ik_lib/) for more information on the solve type parameter).
 
 ### Track_IK performance
- [Track_IK](https://bitbucket.org/traclabs/trac_ik) is selected since it has proven its superiority over KDL over a different set of robots (none of them Motoman), specifically on 7 DoF arms used in two arm robots (i.g. Valkyre, Pr2, Baxter, Robonaut). Currently it doesnt support mimic joints which makes it impossible to integrate over any moove group that uses the torsoo joint. 
+ [Track_IK](https://bitbucket.org/traclabs/trac_ik) is selected since it has proven its superiority over KDL over a different set of robots (including Motoman CSDA10F), specifically on 7 DoF arms used in two arm robots (i.g. Valkyre, Pr2, Baxter, Robonaut). Currently it doesn't support mimic joints which makes it impossible to integrate over any move group that uses the torso joint. 
 
 ![trac-ik-vs-kdl](https://user-images.githubusercontent.com/8356912/40438010-8a92d002-5e7c-11e8-8fe8-e5d88ad96cf1.PNG)
 
-_Comparison between KDL and Track IK kineamics solvers, for the CSDA10F only a move group containing of one arm and the torso joint are considered (Image taken from [traclabs/trac-ik](https://bitbucket.org/traclabs/trac_ik))_
+_Comparison between KDL and Track IK kinematics solvers, for the CSDA10F only a move group containing of one arm and the torso joint are considered (Image taken from [traclabs/trac-ik](https://bitbucket.org/traclabs/trac_ik))_
+
+_NOTE: The comparison of the CSDA10F kinematics solvers was performed with the robot configuration of this package, which was also published to motoman_experimental_
 
 ## Pre-Teach Positions
 
-For easy of use some pre defined positions are hardcored into the robot Moveit configuration for quick use and planning to them. This positions are robot poses that are frequently called or used, such as home positions for different applications.
+For easy of use some pre-defined positions are hardcored into the robot Moveit configuration for quick use and planning to them. This positions are robot poses that are frequently called or used, such as home positions for different applications.
 
-### Create custome pre-teach position
+### Create custom pre-teach position
 To create a custom robot pose launch the setup assistant:
 ```
 roslaunch invite_motoman_moveit_config setup_assistant.launch
