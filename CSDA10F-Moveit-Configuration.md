@@ -43,9 +43,9 @@ All move groups configured to work with Trac_IK kinematics solver are configured
 ### Track_IK performance
  [Track_IK](https://bitbucket.org/traclabs/trac_ik) is selected since it has proven its superiority over KDL over a different set of robots (none of them Motoman), specifically on 7 DoF arms used in two arm robots (i.g. Valkyre, Pr2, Baxter, Robonaut). Currently it doesnt support mimic joints which makes it impossible to integrate over any moove group that uses the torsoo joint. 
 
- <img src="https://user-images.githubusercontent.com/8356912/38168982-5c523022-355d-11e8-96eb-1c79a1f6dd19.png" width="1200">
+![trac-ik-vs-kdl](https://user-images.githubusercontent.com/8356912/40438010-8a92d002-5e7c-11e8-8fe8-e5d88ad96cf1.PNG)
 
-_Comparison between KDL and Track IK kineamics solvers_
+_Comparison between KDL and Track IK kineamics solvers, for the CSDA10F only a move group containing of one arm and the torso joint are considered (Image taken from [traclabs/trac-ik](https://bitbucket.org/traclabs/trac_ik))_
 
 ## Pre-Teach Positions
 
