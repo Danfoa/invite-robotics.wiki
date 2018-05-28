@@ -1,1 +1,1 @@
-![logo_unal](https://user-images.githubusercontent.com/8356912/38281671-677bcb50-3771-11e8-8637-f509c2188bda.png)
+![invite unal](https://user-images.githubusercontent.com/8356912/40396038-90863990-5df0-11e8-941e-689e5485dbcf.png)
