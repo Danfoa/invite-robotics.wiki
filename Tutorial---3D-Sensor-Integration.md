@@ -9,13 +9,23 @@ The tutorial will cover:
 ![csda10f-vision](https://user-images.githubusercontent.com/8356912/40623419-99101f7e-626c-11e8-96da-a6181e612f02.png)
 ![voxel-grid-planning](https://user-images.githubusercontent.com/8356912/40623422-9b755f40-626c-11e8-9d01-e62eac6b155c.png)
 _Octomap creation from PointCloud2 data obtained from simulated Intel Realsense RS200 camera, allowing non-realtime reactive planning_
+# Launching
+This example can be seen by launching:
+```
+roslaunch invite_motoman_gazebo invite_test_vision.launch 
+```
+_This launch file has by default no GUI for Gazebo in order to improve performance, nevertheless you can set the parameter `gazebo_gui:=true`_
 
+Await for all the Nodes to load and configure properly and then launch:
+```
+roslaunch invite_motoman_moveit_congig moveit_planning_execution_invite_gazebo.launch
+```
 # Setup of Cameras/Sensors mounted on the robot.
 
 For setting up the camera you should have:
 
-    1. Robot macro.xacro function
-    2. Camera macro.xacro function: This macro definition must have the sensor gazebo plug-in already defined.
+1. Robot macro.xacro function
+2. Camera macro.xacro function: This macro definition must have the sensor gazebo plug-in already defined.
 
 ### Robot macro.xacro function
 Depending on whether you are integrating the camera for gazebo-simulated operation or real-life operation you will need to choose which macro function to edit:
