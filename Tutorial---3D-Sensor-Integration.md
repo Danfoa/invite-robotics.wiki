@@ -18,7 +18,7 @@ _This launch file has by default no GUI for Gazebo in order to improve performan
 
 Await for all the Nodes to load and configure properly and then launch:
 ```
-roslaunch invite_motoman_moveit_congig moveit_planning_execution_invite_gazebo.launch
+roslaunch invite_motoman_moveit_config moveit_planning_execution_invite_gazebo.launch
 ```
 # Setup of Cameras/Sensors mounted on the robot.
 
