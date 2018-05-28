@@ -1,5 +1,9 @@
 # Release notes
-## v1.0.0  - _Stable Release_ (5/22/2018)
+# v1.0.2  - _Alpha Release_ (5/22/2018)
+* Integration of Realsense RS200 pointcloud data for octomap generation and reactive planning.
+* Calibration of simulated scene objects.
+* Integration os simulated world file for gazebo simulation. 
+# v1.0.0  - _Stable Release_ (5/22/2018)
 * Stable version of gazebo simulation package 
 * Pick and place testing sequence setup
 * Configuration of kinematic solver and kinematic solver parameters for each group to imporve planning resolution rates and general operability.

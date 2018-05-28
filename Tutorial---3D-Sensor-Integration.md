@@ -2,8 +2,8 @@ This tutorial offers an example of integration of a 3D vision system almost inde
 
 The tutorial will cover:  
 
-    -[ ] Setup of cameras/sensors mounted on the robot.
-    -[ ] Configuration of octmap for collision avoidance and reactive planning.
+    -[x] Setup of cameras/sensors mounted on the robot.
+    -[x] Configuration of octmap for collision avoidance and reactive planning.
 
 
 ![csda10f-vision](https://user-images.githubusercontent.com/8356912/40623419-99101f7e-626c-11e8-96da-a6181e612f02.png)
@@ -14,7 +14,7 @@ The tutorial will cover:
 For setting up the camera you should have:
 
     1. Robot macro.xacro function
-    2. Camera macro.xacro funcion
+    2. Camera macro.xacro funcion: This macro definition must have the sensor gazebo plugin already defined.
 
 ### Robot macro.xacro function
 Depending on whether you are integrating the camera for gazebo-simulated operation or real-life operation you will need to choose which macro function to edit:
@@ -35,7 +35,7 @@ Clone the following packages on your catkin_workspace:
 
 And build your workspace with `catkin_make`.
 
-## Configure robot_description urdf.
+## Configure robot URDF with camera
 
 The `invite_motoman_gazebo` package has an example (`cda10f__with_vision.xacro`)file for integrating the camera with respect to a robot link, this urdf description is mostly similar to the robot only description file (`invite_csda10f.xacro`) :
 
@@ -54,18 +54,12 @@ Import all macro functions required for the robot, including csda10f robot, grip
     <xacro:include filename="$(find robot_eyes)/urdf/realsense-RS200.macro.xacro" />
  ```
 
-Instance the camera and configura the csda10f alone
+Instance the camera and configura the csda10f alone (not camera related)
  ``` 
     <!-- Create camera instance -->
     <xacro:realsense-rs200 />
 
 	<!--Create instance of the macros imported-->
-	<!--Create an instance of YASKAWA Motoman CSDA10F robot-->
-	<xacro:motoman_csda10f prefix=""/>
-	<!--Create an instance of the right arm gripper macro-->
-	<xacro:invite_csda10f_right_gripper prefix="arm_right_"/> 
-	<!--Create an instance of the right left gripper macro-->
-	<xacro:invite_csda10f_left_gripper prefix="arm_left_"/> 
 
     <...>
     <...>
@@ -89,13 +83,37 @@ Attached camera main link to the robot, the camera instance of the robot has alr
 
 </robot>
 ```
+# Configuration of octmap for collision avoidance and reactive planning.
+Moveit offers a service to proces PointCloud of Depth images in order to create octmaps; a voxelization of the depth information in order to obtain geometric primitives that can be easily process for collision avoidance. The octtrees structures allow for easy detection of new cloud data and stable object for reduction of processing time.
+
+The configuration instructions can be found in [Moveit's perception tutorial](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/perception_configuration/perception_configuration_tutorial.html?highlight=perception)
 
 
 
+## `sensors` ros parameter:
 
+You require a YAML configuration file describing some parameters of the sensor to use, for the case of the RS200 this file is: 
 
+[sensors_rs200.yaml]:(https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/config/sensors_rs200.yaml)
+```
+sensors:
+  - sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater   # Plugin to create octmap from PointCloud2 data (do not change)
+    point_cloud_topic: /realsense/camera/depth_registered/points    # Topic to which the PointCloud2 data is being publish.
+    max_range: 3.0                                                  # Max range for considering cloud point for voxelization (distance of point to camera origin)
+    point_subsample: 1                                              
+    padding_offset: 0.1                                             # Size of the padding in cm
+    padding_scale: 1.0                                              # Scale of padding 
+    filtered_cloud_topic: /moveit/points/self_filtered              # Topic to which the self filtered cloud will be publihed (Cloud data without points belogning to robot geometies)
+```
 
+This parameter file is being load by the [invite_motoman_moveit_config/launch/sensor_manager.launch.xml](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/sensor_manager.launch.xml) which at the time is being called by the [move_group.launch](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/move_group.launch). 
 
-
-
-
+## Octomap paramers
+You should also edit the octomap parameters on the [motoman_csda10f_moveit_sensor_manager.launch.xml
+](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/motoman_csda10f_moveit_sensor_manager.launch.xml), specifically the `octmap_frame` which should be a frame to which also your robot is referenced to (i.e. it should not be a frame belonging to the robots links, but rather a static global frame)
+```
+    <!-- Params for the octomap monitor -->
+    <param name="octomap_frame" type="string" value="base_link" />
+    <param name="octomap_resolution" type="double" value="0.025" />
+    <param name="max_range" type="double" value="5.0" />
+```

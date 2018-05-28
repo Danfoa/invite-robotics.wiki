@@ -9,6 +9,7 @@ Invite-Robotics
     * [Connect to Robotiq gripper through Modbus RTU](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robotiq-grippers-through-ModbusRTU) 
     * [Modify Robot Grippers](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Modify-Robot-Grippers)
     * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)   
+    * [3D Sensor Integration](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---3D-Sensor-Integration)   
 * [Release notes](https://github.com/Danfoa/invite-robotics/wiki/release-notes)
 * [Notes for safety operation](https://github.com/Danfoa/invite-robotics/wiki/Notes-for-safety-operation)
 ***
