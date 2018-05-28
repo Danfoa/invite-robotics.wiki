@@ -1,20 +1,21 @@
-This tutorial offers an example of integration of a 3D vision system almost independent of camera reference. For this example we will use a gazebo-simulated Intel Realsense RS200 camera to generate a PointCloud which will be used by Moveit to create an octmap representation of thhe world, allowing for non-real time reactivve planning and collsion avoidance of 3D sensed data objects.
+This tutorial offers an example of integration of a 3D vision system almost independent of camera reference. For this example we will use a gazebo-simulated Intel Realsense RS200 camera to generate a Point Cloud which will be used by Moveit to create an octomap representation of the world, allowing for non-real time reactive planning and collision avoidance of 3D sensed data objects.
 
 The tutorial will cover:  
 
     -[x] Setup of cameras/sensors mounted on the robot.
-    -[x] Configuration of octmap for collision avoidance and reactive planning.
+    -[x] Configuration of octomap for collision avoidance and reactive planning.
 
 
 ![csda10f-vision](https://user-images.githubusercontent.com/8356912/40623419-99101f7e-626c-11e8-96da-a6181e612f02.png)
 ![voxel-grid-planning](https://user-images.githubusercontent.com/8356912/40623422-9b755f40-626c-11e8-9d01-e62eac6b155c.png)
+_Octomap creation from PointCloud2 data obtained from simulated Intel Realsense RS200 camera, allowing non-realtime reactive planning_
 
 # Setup of Cameras/Sensors mounted on the robot.
 
 For setting up the camera you should have:
 
     1. Robot macro.xacro function
-    2. Camera macro.xacro funcion: This macro definition must have the sensor gazebo plugin already defined.
+    2. Camera macro.xacro function: This macro definition must have the sensor gazebo plug-in already defined.
 
 ### Robot macro.xacro function
 Depending on whether you are integrating the camera for gazebo-simulated operation or real-life operation you will need to choose which macro function to edit:
@@ -53,25 +54,6 @@ Import all macro functions required for the robot, including csda10f robot, grip
     <!--Import realsense rs200 camera macro-->
     <xacro:include filename="$(find robot_eyes)/urdf/realsense-RS200.macro.xacro" />
  ```
-
-Instance the camera and configura the csda10f alone (not camera related)
- ``` 
-    <!-- Create camera instance -->
-    <xacro:realsense-rs200 />
-
-	<!--Create instance of the macros imported-->
-
-    <...>
-    <...>
-    <...>
-
-    <!-- Fix robot to Gazebo world -->
-    <link name="world"/>
-    <joint name="world-base_link-fixed" type="fixed">
-        <parent link="world"/>
-        <child link="base_link"/>
-    </joint>
-```
 Attached camera main link to the robot, the camera instance of the robot has already configured all gazebo parameters and camera plugin to publish depth data.
 ```
   <!-- Place camera referenced to world frame  -->
@@ -83,12 +65,10 @@ Attached camera main link to the robot, the camera instance of the robot has alr
 
 </robot>
 ```
-# Configuration of octmap for collision avoidance and reactive planning.
-Moveit offers a service to proces PointCloud of Depth images in order to create octmaps; a voxelization of the depth information in order to obtain geometric primitives that can be easily process for collision avoidance. The octtrees structures allow for easy detection of new cloud data and stable object for reduction of processing time.
+# Configuration of octomap for collision avoidance and reactive planning.
+Moveit offers a service to process PointCloud of Depth images in order to create octomaps; a voxelization of the depth information in order to obtain geometric primitives that can be easily process for collision avoidance. The octtrees structures allow for easy detection of new cloud data and stable object for reduction of processing time.
 
 The configuration instructions can be found in [Moveit's perception tutorial](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/perception_configuration/perception_configuration_tutorial.html?highlight=perception)
-
-
 
 ## `sensors` ros parameter:
 
@@ -103,12 +83,12 @@ sensors:
     point_subsample: 1                                              
     padding_offset: 0.1                                             # Size of the padding in cm
     padding_scale: 1.0                                              # Scale of padding 
-    filtered_cloud_topic: /moveit/points/self_filtered              # Topic to which the self filtered cloud will be publihed (Cloud data without points belogning to robot geometies)
+    filtered_cloud_topic: /moveit/points/self_filtered              # Topic to which the self filtered cloud will be published (Cloud data without points belonging to robot geometries)
 ```
 
 This parameter file is being load by the [invite_motoman_moveit_config/launch/sensor_manager.launch.xml](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/sensor_manager.launch.xml) which at the time is being called by the [move_group.launch](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/move_group.launch). 
 
-## Octomap paramers
+## Octomap parameters
 You should also edit the octomap parameters on the [motoman_csda10f_moveit_sensor_manager.launch.xml
 ](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/launch/motoman_csda10f_moveit_sensor_manager.launch.xml), specifically the `octmap_frame` which should be a frame to which also your robot is referenced to (i.e. it should not be a frame belonging to the robots links, but rather a static global frame)
 ```
