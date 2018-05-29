@@ -15,13 +15,17 @@ Fist follow the steps indicated in the [preparation section of the tutorial "Con
 Then launch the tutorial .launch file:
 ### For real robot operation
 ```
-roslaunch invite_beginner_tutorials pick_and_place_tutorial.launch sim:=false robot_ip:=<ROBOT_IP> 
+roslaunch invite_motoman_moveit_config moveit_planning_execution.launch robot_ip:="<robot_ip>"
+rosrun invite_beginner_tutorials invite_pick_and_place_tutorial 
 ```
 _Replace ROBOT_IP for the IP address of the robot controller._
+
+And once Rviz is loaded correctly load the default scene objects through the GUI options for scene objects.
 ### For simulation operation 
 Start the tutorial.
 ```
-rosrun invite_beginner_tutorials invite_move_group_interface_tutorial sim:=true
+roslaunch invite_motoman_moveit_config moveit_demo.launch load_scene:=true
+rosrun invite_beginner_tutorials invite_pick_and_place_tutorial 
 ```
 
 _Important_: Do not forget to launch [robot enable](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_support/launch/robot_enable.launch) service for real robot operation.
