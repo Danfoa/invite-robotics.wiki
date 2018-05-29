@@ -24,7 +24,7 @@ And once Rviz is loaded correctly load the default scene objects through the GUI
 ### For simulation operation 
 Start the tutorial.
 ```
-roslaunch invite_motoman_moveit_config moveit_demo.launch load_scene:=true
+roslaunch invite_motoman_moveit_config demo.launch load_scene:=true
 rosrun invite_beginner_tutorials invite_pick_and_place_tutorial 
 ```
 
