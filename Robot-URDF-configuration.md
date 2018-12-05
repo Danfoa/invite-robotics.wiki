@@ -98,6 +98,7 @@ Inside of these files the configuration of adapter plates, sensors and grippers 
 roslaunch invite_motoman_support test_left_gripper.launch
 ```
 <img src="https://user-images.githubusercontent.com/8356912/38005589-993231f0-3241-11e8-8c69-ba92b9c3e55e.png" width="400"> 
+
 The `left_gripper_macro.xacro` defines the following links and joints in a tree like structure (i.e. Each item is rigidly attached to the item below):
 * 2-finger adaptive gripper from Robotiq with 85mm stroke
 * Robotiq coupling (holding the electronic board of the grippepr)
