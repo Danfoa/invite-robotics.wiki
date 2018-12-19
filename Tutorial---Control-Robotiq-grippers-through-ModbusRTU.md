@@ -56,7 +56,30 @@ A launch file ([`robotiq_action_server`](https://github.com/Danfoa/invite-roboti
     </include>
 ```
 ## Operate gripper through an instance of a `SimpleActionClient`
-An example action client implementation is provided on the script [`robotiq_2f_action_client_example.py`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/scripts/robotiq_2f_action_client_example.py), showing how to initialize the client, create custom goals, and use predefined functions for fast control of the gripper, position, speed and force.
+An example action client implementation is provided on the script [`robotiq_2f_action_client_example.py`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/scripts/robotiq_2f_action_client_example.py), showing how to initialize the client, create custom goals, and use predefined functions for fast control of the gripper, position, speed and force. But basically you just need to:
+### Python example
+Import the Action messages and actionlib library
+```
+import actionlib
+from robotiq_2f_gripper_msgs.msg import CommandRobotiqGripperFeedback, CommandRobotiqGripperResult, CommandRobotiqGripperAction, CommandRobotiqGripperGoal
+from robotiq_2f_gripper_control.robotiq_2f_gripper_driver import Robotiq2FingerGripperDriver as Robotiq
+```
+Instantiate the action client
+```
+action_name = 'command_robotiq_action' # Use your action server namespace if necesary
+
+robotiq_client = actionlib.SimpleActionClient(action_name, CommandRobotiqGripperAction)   # Create a client server
+
+robotiq_client.wait_for_server()   # Wait until grippers are ready to take command (communication is stablished and gripper is activated)
+```
+Command your robotiq gripper
+```
+# Use pre-defined functions for robot gripper manipulation.
+Robotiq.close(robotiq_client, block=True)   # Close and wait until completion
+Robotiq.open(robotiq_client, block=False)   # Open and do not block thread while completing goal
+Robotiq.goto(robotiq_client, pos=0.04, speed=0.1, force=10)  # Send command Pose[m], speed[m/s], force [N]
+Robotiq.emergency_release(robotiq_client)   # Slowly open gripper and deactivate it
+```
 
 ## Dual/Multiple Gripper Control
 To control multiple grippers simultaneusly you need to correctly namespace the grippers Action service and client nodes. A correct example is provided in the [`robotiq_dual_action_server.launch`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/launch/robotiq_dual_action_server.launch) file. 
