@@ -67,7 +67,7 @@ from robotiq_2f_gripper_control.robotiq_2f_gripper_driver import Robotiq2FingerG
 Instantiate the action client
 ```
 action_name = 'command_robotiq_action'    # Use your action server namespace if necesary
-# Create a client server
+# Create an action client
 robotiq_client = actionlib.SimpleActionClient(action_name, CommandRobotiqGripperAction)   
 # Wait until grippers are ready to take command (communication is stablished and gripper is activated)
 robotiq_client.wait_for_server()   
