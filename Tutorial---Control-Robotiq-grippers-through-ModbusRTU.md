@@ -18,9 +18,9 @@ dmesg | grep tty
 ```
 The output should look something similar to:
 ```
-[####.#####] usb 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
+[####.#####] USB 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
 ```
-If no other usb device is around, the default port should be `ttyUSB0`. Note the port number since it will be used later.
+If no other USB device is around, the default port should be `ttyUSB0`. Note the port number since it will be used later.
 
 ## Control Robotiq gripper/s
 This package use a modified version of the [waypointrobotics/robotiq_85_gripper](https://github.com/waypointrobotics/robotiq_85_gripper) that can be found in the `robotiq_2finger_grippers` folder of this project. The changes allow the control of both 140mm and 85mm stroke robotiq grippers though an `actionlib` client-server interaction (see actionlib [documentation](http://wiki.ros.org/actionlib)).
@@ -28,7 +28,7 @@ This package use a modified version of the [waypointrobotics/robotiq_85_gripper]
 ![robotiq_actionlib_structure](https://user-images.githubusercontent.com/8356912/50008462-8d065a00-ffb4-11e8-931b-d686bf16c414.png)
 
 ### The `robotiq_2f_gripper_control` package 
-This package containes all the necesary code required to control the 2-finger grippers through modbus RTU. Lets test the connection and operation of one of your grippers. On a new terminal run the following line:
+This package contains all the necessary code required to control the 2-finger grippers through Modbus RTU. Let's test the connection and operation of one of your grippers. On a new terminal run the following line:
 ```
 roslaunch robotiq_2f_gripper_control test_85mm_gripper.launch comport:="<YOUR GRIPPER TTY PORT>"
 ```
@@ -37,10 +37,10 @@ This launch file starts an action server and an example action client which recu
 #### Node: `robotiq_2f_action_server.py`
 This node takes as parameters: 
 - `comport`: Communication port to which the gripper is connected.
-- `baud`: Communication baud rate (must be the same bausrate as configured on the gripper)
-- `stroke`: Stroke of gripper which differenciates between the 85mm or 140mm model.
+- `baud`: Communication baud rate (must be the same baud rate as configured on the gripper)
+- `stroke`: Stroke of the gripper which differentiates between the 85mm or 140mm model.
 - `joint_name`: Name of the gripper driver joint as defined in your robot URDF description. This parameter is used to publish the state of the gripper joint on the `/joint_states` topic.
-- `rate`: Frequency in Hz, of send/request of data to real gripper.
+- `rate`: Frequency in Hz of send/request of data to the real gripper.
 
 The node defines an instance of  [`Robotiq2FingerGripperDriver`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/src/robotiq_2f_gripper_control/robotiq_2f_gripper_driver.py) which is the hardware interface between ROS and the gripper. It also starts a `SimpleActionServer` for the [`CommandRobotiqGripper.action`](https://github.com/Danfoa/invite-robotics/tree/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_msgs/action) (with action name: `/command_robotiq_action`) that waits until the gripper is initialized and ready to take commands, to start and listen for new Goals.  
 
