@@ -66,20 +66,20 @@ from robotiq_2f_gripper_control.robotiq_2f_gripper_driver import Robotiq2FingerG
 ```
 Instantiate the action client
 ```
-action_name = 'command_robotiq_action' # Use your action server namespace if necesary
-
-robotiq_client = actionlib.SimpleActionClient(action_name, CommandRobotiqGripperAction)   # Create a client server
-
-robotiq_client.wait_for_server()   # Wait until grippers are ready to take command (communication is stablished and gripper is activated)
+action_name = 'command_robotiq_action'    # Use your action server namespace if necesary
+# Create a client server
+robotiq_client = actionlib.SimpleActionClient(action_name, CommandRobotiqGripperAction)   
+# Wait until grippers are ready to take command (communication is stablished and gripper is activated)
+robotiq_client.wait_for_server()   
 ```
 Command your robotiq gripper
 ```
 # Use pre-defined functions for robot gripper manipulation.
 Robotiq.close(robotiq_client, block=True)   # Close and wait until completion
 Robotiq.open(robotiq_client, block=False)   # Open and do not block thread while completing goal
-Robotiq.goto(robotiq_client, pos=0.04, speed=0.1, force=10)  # Send command Pose[m], speed[m/s], force [N]
+Robotiq.goto(robotiq_client, pos=0.04, speed=0.1, force=10, block=True)  # Send command Pose[m], speed[m/s], force [N]
 Robotiq.emergency_release(robotiq_client)   # Slowly open gripper and deactivate it
 ```
 
 ## Dual/Multiple Gripper Control
-To control multiple grippers simultaneusly you need to correctly namespace the grippers Action service and client nodes. A correct example is provided in the [`robotiq_dual_action_server.launch`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/launch/robotiq_dual_action_server.launch) file. 
+To control multiple grippers simultaneously you need to correctly namespace the grippers Action service and client nodes. A correct example is provided in the [`robotiq_dual_action_server.launch`](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/robotiq_2finger_grippers/robotiq_2f_gripper_control/launch/robotiq_dual_action_server.launch) file. 
