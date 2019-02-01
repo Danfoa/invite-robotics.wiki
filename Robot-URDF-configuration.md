@@ -1,4 +1,4 @@
-This tutorial covers:
+This Document covers:
 * Explanation of robot URDF configuration.
 * Modification of the position and/or orientation of the gripper with respect to the robot arms.
 * Modification of the Tool Center Points (TCP's)
