@@ -1,4 +1,3 @@
-# Tutorial: Modify Robot Grippers
 This tutorial covers:
 * Explanation of robot URDF configuration.
 * Modification of the position and/or orientation of the gripper with respect to the robot arms.
@@ -40,7 +39,7 @@ Then once we proceed to instanciate each of the xacros.
 ```
 ### Changing position/orientation of the grippers with respect to the robot
 
- After instantiation we need to define the way the grippers are connected to the robot itself, for that we define two new `fixed` (rigidgly attached) joints.
+ After instantiation, we need to define the way the grippers are connected to the robot itself, for that we define two new `fixed` (rigidly attached) joints.
 
  ```
 <!--Joints joining the grippers to the robot-->
@@ -63,11 +62,11 @@ The child links `arm_left_link_force_sensor_adapter_plate` and `arm_right_link_g
 
 ### Defining grippers Tool Center Points (TCP's)
 
-Once the grippers are propertly connected to the robot arms we need to indicate the TCP of each arm, since all the motion planning is going to be based on it.
+Once the grippers are properly connected to the robot arms we need to indicate the TCP of each arm, since all the motion planning is going to be based on it.
 
-As standard in ROS the `arm_left_link_tool0` and `arm_right_link_tool0` indicate the flange of each of the robot arms, this are links without a rigid body (i.e. virtual coordinate frames), and should for the most part not be modified (since previous development could be damaged), instead if a new TCP is needed it should be added following the structure shown below. 
+As standard in ROS the `arm_left_link_tool0` and `arm_right_link_tool0` indicate the flange of each of the robot arms, this are links without a rigid body (i.e. virtual coordinate frames), and should for the most part not be modified (since previous development could be damaged), instead, if a new TCP is needed it should be added following the structure shown below. 
 
-First we create the TCP's as bodyless links (coordinate frames).
+First, we create the TCP's as bodyless links (coordinate frames).
 ```
 <!--Define the TCP of the grippers -->
     <link name="arm_right_link_tcp" />
@@ -99,11 +98,11 @@ roslaunch invite_motoman_support test_left_gripper.launch
 ```
 <img src="https://user-images.githubusercontent.com/8356912/38005589-993231f0-3241-11e8-8c69-ba92b9c3e55e.png" width="400"> 
 
-The `left_gripper_macro.xacro` defines the following links and joints in a tree like structure (i.e. Each item is rigidly attached to the item below):
+The `left_gripper_macro.xacro` defines the following links and joints in a tree-like structure (i.e. Each item is rigidly attached to the item below):
 * 2-finger adaptive gripper from Robotiq with 85mm stroke
-* Robotiq coupling (holding the electronic board of the grippepr)
+* Robotiq coupling (holding the electronic board of the gripper)
 * Gripper adapter plate (Aluminium)
-* DynPick force/trque sensor 
+* DynPick force/torque sensor 
 * DynPick force/torque sensor adapter plate (Aluminium)
 
 On Rviz on the _Displays_ menu open the `TF` and the `Tree` item to see the tree structure defined in the xacro file.
