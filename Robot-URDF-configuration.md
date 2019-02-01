@@ -3,6 +3,9 @@ This Document covers:
 * Modification of the position and/or orientation of the gripper with respect to the robot arms.
 * Modification of the Tool Center Points (TCP's)
 * Modification of gripper models
+
+**Note: The URDF files for the 85mm and 140mm Robotiq 2 Finger Adaptive Grippers can be found in [Danfoa/robotiq_2finger_grippers](https://github.com/Danfoa/robotiq_2finger_grippers)**
+
 ## URDF and XACRO files
 Some understanding of this files formats is required to completely comprehend how the robot is configured, nevertheless without any knowledge on this file formats you should still be able to do what you want to do. 
 
@@ -108,8 +111,6 @@ The `left_gripper_macro.xacro` defines the following links and joints in a tree-
 On Rviz on the _Displays_ menu open the `TF` and the `Tree` item to see the tree structure defined in the xacro file.
 _NOTE: Similar analysis can be applied to the right gripper_.
 ### Using the 2-Finger Adaptive Gripper 
-
-Both grippers (85mm and 140mm) URDF packages are under the `robotiq_visualization` folder, and in process of being included into [ros-industrial/robotiq](https://github.com/ros-industrial/robotiq/tree/kinetic-devel). Details of on what is different/new from [ros-industrial/robotiq](https://github.com/ros-industrial/robotiq/tree/kinetic-devel) can be found in [ros-industrial/robotiq#138](https://github.com/ros-industrial/robotiq/pull/138)
 
 ```
 <!--Import macro from 2-finger adaptative robotiq gripper-->
