@@ -11,8 +11,8 @@ Initially this repository support ROS Kinetic and newer distributions.
 Clone [this](https://github.com/Danfoa/invite-robotics) and the following repositories in your catkin workspace: 
 * [Motoman packages - Kinetic Devel](http://wiki.ros.org/motoman)
 * [Motoman experimental - motoman_csda10f_support - Kinetic Devel](https://github.com/ros-industrial/motoman_experimental) (Only the `motoman_csda10f_support` package is required, after cloning delete all other packages of this repo).
-* [Betha-Robots](https://github.com/beta-robots/robotiq/tree/new_2_finger_models/robotiq_2f_hw_usb) 
-* [Robotiq](https://github.com/ros-industrial/robotiq) (After cloning remove the `robotiq_force_torque_sensor` package and `robotiq_s_...gazebo` packages)
+* [Danfoa/robotiq_2finger_grippers](https://github.com/Danfoa/robotiq_2finger_grippers): Package containing all configuration and functionalities of the Robotiq 2 Finger grippers (both 85mm and 140mm ones).
+* [ensenso/ros_driver](https://github.com/ensenso/ros_driver): Required only for the `invite-vision` package. (Delete it in case it wont be used)
 
 _For most of this repositories installation through apt-get or synaptic is not possible_
 ## Dependencies 
@@ -20,7 +20,6 @@ Run the following commands on your terminal:
 ```
 # Install third party dependencies
 sudo apt-get update
-sudo apt-get install libmodbus-dev ros-kinetic-soem ros-kinetic-controller-manager ros-kinetic-socketcan-interface ros-kinetic-joint-limits-interface ros-kinetic-trac-ik-kinematics-plugin
 # Move to root of workspace
 cd [path_to_your_catkin_package]
 # Install all dependencies of packages in workspace
@@ -28,14 +27,6 @@ rosdep install --from-paths src --ignore-src -r -y
 # Build your workspace
 catkin_make
 source devel/setup.bash
-```
-## Build catkin workspace
-To check that all dependencies were installed, type the following commands on your terminal.
-```
-# Move to root of workspace
-cd [path_to_your_catkin_package]
-# Build catkin workspace, this will compile all node files and check for dependencies errors
-catkin_make
 ```
 Once the workspace build process is completed you are ready to start playing...have fun.
 ### Install missing dependencies
@@ -51,6 +42,7 @@ If package is not found it is probably a third party dependency, google the name
 ### IDE - Integrated Developing Environment
 It is strongly recommended to use an IDE to edit and manage the Catkin workspace and all ROS related files, there are [several IDS's available](http://wiki.ros.org/IDEs) that work properly with ROS, you can select the one you want, but we recommend to use [RoboWare Studio](http://www.roboware.me/#/home) since it is an free and specifically design for ROS application development.
 
-_Note: That you can use multiple IDS's_
+Nevertheless [Visual Studio Code](https://code.visualstudio.com/) is perfect for developing in C++, Python, XML and other languages at the same time.
 
+_Note: You can use multiple IDS's_
 
