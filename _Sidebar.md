@@ -9,7 +9,7 @@ Invite-Robotics
   * [Connect to FS100 Robot Controller](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robot-Controller)
   * [Move Group Interface Tutorial Cpp](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Move-Group-Interface-Cpp)
   * [CSDA10F Robot Interface](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---CSDA10F-Interface) 
-  * [Cartesian Task Planner Cpp](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Cartesian-Task-Planner) 
+  * [Cartesian Task Planner Cpp](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Cartesian-Task-Planning) 
   * [CSDA10F Pick and Place](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Robot-Test-Pick-and-Place)  
   * [Simulation Scene Objects](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Simulation-Scene-Objects)
 
