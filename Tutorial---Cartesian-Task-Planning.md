@@ -21,8 +21,6 @@ displayed in orange.
 
 interaction with a naive implementation of a task planner.
 
-How to import it?
-
 ### Executable
 
 The `invite_beginner_tutorials/src/cartesian_task_planning.cpp` has an example on how to use the
