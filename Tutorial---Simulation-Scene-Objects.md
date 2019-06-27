@@ -1,50 +1,50 @@
 # Tutorial: Simulation Scene Objects
-This tutorial covers topics in relation with simulation objects, called _scene objects_ which can be static objects (objects rigidly fixed on the robot workspace) or dynamic objects (objects with witch the robot can interact, i.g. pick, place, push ...etc), that can be considered in the motion planing for a collision free interpolation. This document covers specifically:
+This tutorial covers topics in relation with simulation objects, called _scene objects_ which can be static objects (objects rigidly fixed on the robot workspace) or dynamic objects (objects with which the robot can interact, i.g. pick, place, push ...etc), that can be considered in the motion planning for a collision-free interpolation. This document covers specifically:
 
 * Static Objects: 
-    - [x] Preparatin of scene objects CAD files
-    - [x] Set up of scene objetcs through the MoveIt Rviz panel
-    - [x] Loading of default simulation scene 
+    - [x] Preparation of scene objects CAD files
+    - [x] Set up of scene objects through the MoveIt Rviz panel
+    - [x] Loading of the default simulation scene 
 * Dynamic Objects:
-    - [x] Programatic insertion/deletion of scene objects 
+    - [x] Programmatic insertion/deletion of scene objects 
 
 ## Static Objects
 ### Preparation of scene objects CAD files
-Rviz and MoveIt allow only for `.stl` or `.dae` file formats, this are both human readable files that define a 3D meshes. In this tutorial we will use `.stl` files which requires some preparation before importing to ROS.
+Rviz and MoveIt allow only for `.stl` or `.dae` file formats, these are both human-readable files that define 3D meshes. In this tutorial, we will use `.stl` files, but before importing it is important to:
 
-STL files do not have units by definition but most 3D modeling softwares export meshes in Milimiters, since ROS uses Meters as default unit of measurment, importing this files directly will lead to enormous 3D meshes. This is why we need to scale the `.stl` files initially to have units of Meters and a origin point in a desired location; for this it is recomended to use [Autodesk Print Studio](https://support.ember.autodesk.com/hc/en-us/articles/212823998-Install-Print-Studio) (a free software that allows scaling and translation of mesh before the generation of the stl).
+* Ensure the units of the file are in Meters [m]. (STL files do not have units by definition but most 3D modeling software export meshes in Millimeters)
+* Know the position of the origin of the .stl file with respect to the mesh. (Since the position and orientation of the object will be with respect to this origin reference frame)
+
+Note: If you already have a .STL file, and wish to scale it (change units of measurement) it is recommended to use [Autodesk Print Studio](https://support.ember.autodesk.com/hc/en-us/articles/212823998-Install-Print-Studio) to do so.
 
 ### Set-up of scene objects through the Moveit Rviz panel
 
-In this tutorial we are going to use the file [structure.stl](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_motoman_moveit_config/scenes/STL/structure.stl) located in the `invite_motoman_moveit_config/scenes/STL` folder.
+In this tutorial we are going to use the file [structure.stl](https://github.com/Danfoa/invite-robotics/blob/kinetic-devel/invite_motoman_moveit_config/scenes/STL/structure.stl) located in the `invite_motoman_moveit_config/scenes/STL` folder.
 
-First launch the robot demo file.
+In order to visualize it, first launch the robot demo file.
 ```
 roslaunch invite_motoman_moveit_config demo.launch
 ``` 
-Then in the MoveIt _Motion Planning_ panel open the _Scene Objects_ window and click on the import file button on the bottom left part of the panel and select the `structure.stl` file, the mesh will be imported and in the pannel the position and orientation can be modified (scaling is not recomended with this pannel since scaling of STL files do not mantain the origin of the mesh relative to itself). 
+Then in the MoveIt _Motion Planning_ panel open the _Scene Objects_ window and click on the import file button on the bottom left part of the panel and select the `structure.stl` file. The mesh will appear in the robot workspace and its position, orientation, and scaling can be modified on the same panel, or by dragging the object with the interactive markers. 
 
 <img src="https://user-images.githubusercontent.com/8356912/38159470-4b836964-34a9-11e8-962d-39d6de6dfc2b.png" width="500"> 
 
 Modify the position of the structure to familiarize yourself with the panel, and then remove the mesh by clicking the _remove_ button.
 
-### Loading of default simulation scene
+### Loading of the default simulation scene
 
-A default group of scene objects is already setup for easy loading and use; to load it on the _Scene Objects_ window press the _Import from text_ button, then find the `invite_motoman_moveit_config/scenes/default_scene_objects.scene` file, once loaded you should get a result like the one shown below.
+A default group of scene objects is already set up for ease of use. To load it on the _Scene Objects_ window press the _Import from text_ button, then find the `invite_motoman_moveit_config/scenes/default_scene_objects.scene` file. Once loaded, you should get a result like the one shown below.
 
 <img src="https://user-images.githubusercontent.com/8356912/38159472-4d8dde1a-34a9-11e8-9875-53fa23d6927a.png" width="500"> 
 
+**Note**: Without publishing the planning scene, the collision objects loaded would not be considered for collision avoidance by any Moveit planning. 
+
 ## Dynamic Objects
-###  Programatic insertion/deletion of scene objects
 
-It is also possible to load objects to the robot scene directly from the source code, for this purpose a folder should be created where the CAD files of the objects must be saved.(`invite_motoman_beginner_tutorials/meshes/`).
+###  Programmatic insertion/motion/deletion of scene objects
 
-The code for loading objects is in the file **objects.cpp**, where you can adjust the position and orientation of the object as you required, in addition, a vector is used for scales the object appropriately allowing you to directly load the models generated by CAD software writing the path where it is located. Execute the launch of our robot _"demo.launch"_, and after execute the next line
-```
-rosrun invite_beginner_tutorials objects
-```
-In this case a glass has been loaded in the scene
-![](http://i63.tinypic.com/5p34fc.png)
+Moveit Collision Objects are published through [moveit_msgs/CollisionObject](http://docs.ros.org/melodic/api/moveit_msgs/html/msg/CollisionObject.html) messages that allow you to place either a mesh (.stl or .dae) or primitive objects ([Boxes, Spheres, Cylinders, and Cones](http://docs.ros.org/melodic/api/shape_msgs/html/msg/SolidPrimitive.html)). Since primitive object publishing is already covered by the [Moveit MoveGroupInterface tutotial](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/move_group_interface/move_group_interface_tutorial.html), here we will show you how to insert meshes into the planning scene.
+
 
 
 
