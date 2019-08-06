@@ -8,17 +8,34 @@ Initially this repository support ROS Kinetic and newer distributions.
 
 ## Required Repositories
 
-Clone [this](https://github.com/Danfoa/invite-robotics) and the following repositories in your catkin workspace: 
+Clone [this](https://github.com/Danfoa/invite-robotics) and the following repositories in your
+catkin workspace (some of the packages have installation instructions to follow): 
+
+**Robot related dependencies**
 * [Motoman packages - Kinetic Devel](http://wiki.ros.org/motoman)
 * [Motoman experimental - motoman_csda10f_support - Kinetic Devel](https://github.com/ros-industrial/motoman_experimental) (Only the `motoman_csda10f_support` package is required, after cloning delete all other packages of this repo).
+  
+**Robotiq gripper related dependencies**
 * [Danfoa/robotiq_2finger_grippers](https://github.com/Danfoa/robotiq_2finger_grippers): Package containing all configuration and functionalities of the Robotiq 2 Finger grippers (both 85mm and 140mm ones).
+
+**Force/Torque sensing dependencies**
+* [robotiq/robotiq_ft_sensor](http://wiki.ros.org/robotiq_ft_sensor?distro=kinetic): Package
+  allowing the connection to the FT300 Robotiq sensor (Download only this package from the robotiq meta-package)
+* [invite-robotics/force_sensor_utils](https://github.com/invite-robotics/force-sensor-utils): ROS
+  package containing utility functions to process `geometry_msgs/WrenchStamped` messages. 
+
+**IDS N35 cameras dependencies**
 * [ensenso/ros_driver](https://github.com/ensenso/ros_driver): Required only for the `invite-vision` package. (Delete it in case it wont be used)
+
+**Mysc**
+* [ros-drivers/audio_common](https://github.com/ros-drivers/audio_common): ROS package containing
+  functionalities for speech synthesize (sometimes our Robot likes to talk)
 
 _For most of this repositories installation through apt-get or synaptic is not possible_
 ## Dependencies 
-Run the following commands on your terminal:
+To automatically install any missing dependencies of your ROS installation run the following commands on your terminal:
 ```
-# Install third party dependencies
+#------------------------ Install third party dependencies
 sudo apt-get update
 # Move to root of workspace
 cd [path_to_your_catkin_package]
