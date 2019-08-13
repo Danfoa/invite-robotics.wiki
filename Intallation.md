@@ -54,6 +54,11 @@ sudo apt-get update ros-kinetic-[package-name]
 ```   
 If a package is not found it is probably a third-party dependency, google the name of the package and search for installation instructions: s.
 
+## Required Motoman driver changes
+In order to operate multiple robot groups at the same time (both arms, or one arm and the torso) some modifications to the `motoman_driver` package are required since this functionality is at the moment not properly supported by the driver. The required changes can be found on the [ros-industrial/motoman/pull/259](https://github.com/ros-industrial/motoman/pull/259) which addresses directly this issue. 
+
+_Note: at the moment of writing this documentation the [PR#259](https://github.com/ros-industrial/motoman/pull/259) was still not accepted and merged into the main branch of the Motoman repository. When this PR is accepted then the cloning of the main branch of the Motoman package should be enough to operate properly the CSDA10F, and this section of the documentation should be ignored and later removed_
+
 ## Consistent USB port assignment
 
 For the correct operation of the grippers and the force sensors, which are all connected through USB
