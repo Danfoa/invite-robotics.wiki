@@ -1,7 +1,20 @@
 # Installation instructions 
 The following section will explain the required steps to bring the project to work. 
 
-Initially, this repository supports ROS Kinetic and newer distributions.
+*Note: This repository supports ROS Kinetic and newer distributions.*
+
+## Content
+- [Installation instructions](#installation-instructions)
+  - [Content](#content)
+  - [Prerequisites](#prerequisites)
+  - [Required Repositories](#required-repositories)
+  - [Dependencies](#dependencies)
+    - [Install missing dependencies](#install-missing-dependencies)
+  - [Required Motoman driver changes](#required-motoman-driver-changes)
+  - [Consistent USB port assignment](#consistent-usb-port-assignment)
+  - [Recommendations](#recommendations)
+    - [IDE - Integrated Developing Environment](#ide---integrated-developing-environment)
+
 ## Prerequisites 
 * **ROS Kinetic**: For obtaining and configuring ROS follow the installation instructions for [full-desktop kinetic installation](http://wiki.ros.org/kinetic/Installation/Ubuntu).
 * **Catkin workspace**: If you don't have a workspace already configured follow this [instructions](http://wiki.ros.org/catkin/Tutorials/create_a_workspace) to create one (it is recommended to create it in a directory where you have full access permissions).
