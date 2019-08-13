@@ -4,8 +4,7 @@ The following section will explain the required steps to bring the project to wo
 *Note: This repository supports ROS Kinetic and newer distributions.*
 
 ## Content
-- [Installation instructions](#installation-instructions)
-  - [Content](#content)
+
   - [Prerequisites](#prerequisites)
   - [Required Repositories](#required-repositories)
   - [Dependencies](#dependencies)
