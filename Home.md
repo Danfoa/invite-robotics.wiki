@@ -19,6 +19,12 @@ This repository contains the integration of the [CSDA10F dual-arm Motoman Robot]
 * [Notes for safety operation](https://github.com/Danfoa/invite-robotics/wiki/Notes-for-safety-operation)
 ***
 ## About The Project
-This is a non-profit/collaborative project between the National University of Colombia and Invite GmbH research center, that intends to allow Invite to develop more complex/cooler task without them facing alone the already challenging ROS learning curve. In order to achieve this, we are trying to set-up most required robot configurations and write/migrate examples and tutorials of common task with the CSDA10F robot. 
+This is a non-profit/collaborative project between the National University of Colombia and Invite
+GmbH research center, that intends to allow Invite to develop more complex/cooler task without them
+facing alone the already challenging ROS learning curve. In order to achieve this, we are trying to
+set-up most required robot configurations and write/migrate examples and tutorials of common task
+with the CSDA10F robot. 
+
+![new_home](https://user-images.githubusercontent.com/8356912/62937615-6d3a6680-bdcd-11e9-8d8a-c0b8e64db622.jpg)
 
 
