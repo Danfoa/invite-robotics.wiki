@@ -1,14 +1,14 @@
 ## Summary 
-This tutorial provides guidance on:
+This tutorial guides on:
 
 - [x] Develop applications on RVIZ simulation. 
 - [x] Deploy application for real robot operation.
 
-Besides it provides inside on the advantages on operating with ROS framework instead of the classical teach pendant and INFORM III approach.
+Besides it provides inside on the advantages of operating with ROS framework instead of the classical teach pendant and INFORM III approach.
 
-By performing this tutorial we will prove that ROS control is able to correctly manipulate simultaneusly the 15 DoF of the robot, while performing collision checking.
+By performing this tutorial we will prove that ROS control can correctly manipulate simultaneously the 15 DoF of the robot while performing collision checking.
 
-## Start up robot control.
+## Startup robot control.
 
 Fist follow the steps indicated in the [preparation section of the tutorial "Connect to Robot Controller"](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Connect-to-Robot-Controller).
 
@@ -36,7 +36,7 @@ This demo/tutorial is defined on the [invite_pick_and_place.cpp](https://github.
 
 The launch file will load the default scene collision objects, and if the `sim` argument is set to true, it will connect to the robot controller. The Rviz and Moveit graphical interface will be launched but for the moment we will not use the GUI.
 
-As in the Move Group Interface Tutorial this demo will be controlled through the RvizVisualToolsGUI pannel ([see section on how to iterate through the tutorial steps](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Robot-Test-Pick-and-Place/_edit#iterate-through-the-tutorial-steps)) Steps:
+As in the Move Group Interface Tutorial this demo will be controlled through the RvizVisualToolsGUI pannel ([see the section on how to iterate through the tutorial steps](https://github.com/Danfoa/invite-robotics/wiki/Tutorial---Robot-Test-Pick-and-Place/_edit#iterate-through-the-tutorial-steps)) Steps:
 
 1. The robot will move to a predefined _home_ position, which has the arms folded looking in the direction of `-Y`.
 2. A manipulation object (glass cup) is added to the Rviz simulation environment.
@@ -44,7 +44,7 @@ As in the Move Group Interface Tutorial this demo will be controlled through the
 4. To-Do: The gripper will be actuated and the glass will be grabbed.
 5. The robot will plan a trajectory for placing the selected object into the drum, during planning the object is also taken into account for collision checking.
 
-    5.1. If the planning failes it will go to a home position and re try from this position to reach the dropping coordinates.
+    5.1. If the planning fails it will go to a home position and retry from this position to reach the dropping coordinates.
 6. The robot will drop the object and return to a home position.   
 
 
@@ -53,9 +53,9 @@ To go to the next step of the tutorial in Rviz locate the `RvizVisualToolsGui` p
 
 ## Launch File [`pick_and_place_tutorial.launch`](https://github.com/Danfoa/invite-robotics/blob/developmental/invite_beginner_tutorials/launch/pick_and_place_tutorial.launch)
 
-The launch file for the tutorial uses a launch argument do differenciate when the user wants to operate the real robot or wants to simulate the operation.
+The launch file for the tutorial uses a launch argument do differentiate when the user wants to operate the real robot or wants to simulate the operation.
 
-The first part defines the required parameters, taking into account that if we simulate no robot controller ip is requiered.
+The first part defines the required parameters, taking into account that if we simulate no robot controller IP is required.
 ```
     ...
     <!-- Paramter to define whether the tutorial runs on simulation or in the real robot-->
