@@ -1,6 +1,6 @@
 # CSDA10F Moveit Configuration
 
-The [invite_motoman_moveit_config](https://github.com/Danfoa/invite-robotics/tree/stable/invite_motoman_moveit_config) package host the MoveIt! configuration of the Motoman CSDA10F with robotiq (85mm and 140mm stroke) [2-finger adaptive grippers](https://robotiq.com/support/2-finger-adaptive-robot-gripper).
+The [invite_motoman_moveit_config](https://github.com/Danfoa/invite-robotics/tree/kinetic-devel/invite_motoman_moveit_config) package host the MoveIt! configuration of the Motoman CSDA10F with robotiq (85mm and 140mm stroke) [2-finger adaptive grippers](https://robotiq.com/support/2-finger-adaptive-robot-gripper).
 
 ## Move Groups
 
