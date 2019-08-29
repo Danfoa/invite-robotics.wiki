@@ -79,20 +79,21 @@ consistent port assignment, which is theoretically not possible on Linux (i.e. U
 by order of connection, which creates the issue that USB port `/dev/ttyUSB0` can be sometimes assigned
 to the left gripper and sometimes to the right force sensor). In order to get consistent port
 assignment you have to create an new set of `udev` rules on your `/etc/udev/rules.d` folder, that
-looks somewhat like this: 
+looks somewhat like this (In the case you are in fact at INVITE, this is the exact file you need to
+set-up): 
 
 ```
 # File: /etc/udev/rules.d/your_awsome_rules.rules
-SUBSYSTEM=="tty", ATTRS{idVendor}=="----", ATTRS{idProduct}=="----", ATTRS{serial}=="------", SYMLINK+="ttyRobotiqLeft"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="----", ATTRS{idProduct}=="----", ATTRS{serial}=="------", SYMLINK+="ttyRobotiqRight"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="----", ATTRS{idProduct}=="----", ATTRS{serial}=="------", SYMLINK+="ttyFT300Left"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="AM00KJCI", SYMLINK+="ttyRobotiq0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="AH06SUT7", SYMLINK+="ttyRobotiq1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ATTRS{serial}=="DAK6ETZL", SYMLINK+="ttyFT300"
 ```
 
 Where the attributes (`ATTRS`) of your connected devices are specific to your hardware. What these
 rules do is to create a link to the USB port that was assigned to a specific device. In
 this case for example, once the rules are configured properly when the left gripper is connected
 the virtual port
-`/dev/ttyRobotiqLeft` will link to whatever USB port the left gripper was assigned to. See more information [here](https://www.raspberrypi.org/forums/viewtopic.php?t=90265).
+`/dev/ttyRobotiq0` will link to whatever USB port the left gripper was assigned to. See more information [here](https://www.raspberrypi.org/forums/viewtopic.php?t=90265).
 
 ## Recommendations
 

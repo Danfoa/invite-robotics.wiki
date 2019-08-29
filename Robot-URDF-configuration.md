@@ -6,6 +6,7 @@ This Document covers:
 
 **Note: The URDF files for the 85mm and 140mm Robotiq 2 Finger Adaptive Grippers can be found in [Danfoa/robotiq_2finger_grippers](https://github.com/Danfoa/robotiq_2finger_grippers)**
 
+
 ## URDF and XACRO files
 Some understanding of this files formats is required to completely comprehend how the robot is configured, nevertheless without any knowledge on this file formats you should still be able to do what you want to do. 
 
